@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minhas Tarefas</title>
+  <meta name="description" content="Lista de tarefas com cadastro e login. Cada usuário vê apenas as próprias tarefas." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9C%85%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="top">
+      <h1>Minhas Tarefas</h1>
+      <div class="actions">
+        <span id="userName" class="user"></span>
+        <button id="logoutBtn" class="ghost" type="button" hidden>Sair</button>
+        <button id="themeBtn" class="icon-btn" type="button" aria-label="Alternar tema">🌓</button>
+      </div>
+    </header>
+
+    <!-- Página inicial: apresentação + entrar/criar conta -->
+    <section id="authView" class="auth-layout" hidden>
+      <div class="pitch-head">
+        <h2>Suas tarefas, só suas.</h2>
+        <p>Crie uma conta e organize o dia com prioridade, prazo e etiqueta. Ninguém além de você vê o que você escreve.</p>
+      </div>
+
+      <div class="card auth">
+        <div class="tabs" role="group" aria-label="Acesso">
+          <button id="tabLogin" type="button" class="tab" aria-pressed="true">Entrar</button>
+          <button id="tabRegister" type="button" class="tab" aria-pressed="false">Criar conta</button>
+        </div>
+        <form id="authForm">
+          <label id="nameField" hidden>Nome
+            <input id="name" type="text" maxlength="60" autocomplete="name" />
+          </label>
+          <label>E-mail
+            <input id="email" type="email" maxlength="254" autocomplete="email" required />
+          </label>
+          <label>Senha
+            <input id="password" type="password" maxlength="128" autocomplete="current-password" required />
+          </label>
+          <p id="authError" class="error" role="alert"></p>
+          <button id="authSubmit" type="submit">Entrar</button>
+        </form>
+      </div>
+
+      <ul class="points" aria-label="Como o projeto foi feito">
+        <li>
+          <strong>Senhas protegidas</strong>
+          <span>Hash scrypt com salt aleatório. A senha nunca é guardada em texto.</span>
+        </li>
+        <li>
+          <strong>Sessão segura</strong>
+          <span>Cookie HttpOnly, limite de tentativas de login e dados isolados por usuário.</span>
+        </li>
+        <li>
+          <strong>Sem dependências</strong>
+          <span>Node.js puro com SQLite embutido e testes automáticos.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- App -->
+    <section id="appView" hidden>
+      <section class="summary">
+        <div>
+          <p id="hello" class="hello"></p>
+          <p id="summaryText" class="muted"></p>
+        </div>
+        <div class="progress">
+          <div class="progress-top">
+            <span>Progresso</span>
+            <span id="progressLabel"></span>
+          </div>
+          <div id="bar" class="bar" role="progressbar" aria-label="Tarefas concluídas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span id="barFill"></span>
+          </div>
+        </div>
+      </section>
+
+      <form id="taskForm" class="card add">
+        <input id="title" class="add-title" type="text" maxlength="200" placeholder="O que precisa ser feito?" aria-label="Nova tarefa" required />
+        <input id="tag" type="text" maxlength="24" placeholder="Etiqueta" aria-label="Etiqueta" list="tagList" autocomplete="off" />
+        <datalist id="tagList"></datalist>
+        <select id="priority" aria-label="Prioridade">
+          <option value="alta">Alta</option>
+          <option value="media" selected>Média</option>
+          <option value="baixa">Baixa</option>
+        </select>
+        <input id="dueDate" type="date" aria-label="Prazo" />
+        <button type="submit">Adicionar</button>
+      </form>
+
+      <div class="card">
+        <div class="toolbar">
+          <div class="filters" role="group" aria-label="Filtro">
+            <button type="button" class="chip" data-filter="todas" aria-pressed="true">Todas</button>
+            <button type="button" class="chip" data-filter="pendentes" aria-pressed="false">Pendentes</button>
+            <button type="button" class="chip" data-filter="concluidas" aria-pressed="false">Concluídas</button>
+          </div>
+          <input id="search" class="search" type="search" maxlength="100" placeholder="Buscar tarefas" aria-label="Buscar tarefas" autocomplete="off" />
+        </div>
+        <div id="tagBar" class="tagbar" role="group" aria-label="Filtrar por etiqueta" hidden></div>
+        <ul id="list" class="list"></ul>
+        <p id="empty" class="empty" hidden></p>
+        <div class="row">
+          <span id="counter" class="muted"></span>
+          <button id="clearDone" type="button" class="ghost" hidden>Limpar concluídas</button>
+        </div>
+      </div>
+    </section>
+
+    <p id="globalError" class="error" role="alert"></p>
+
+    <footer class="foot">
+      Feito por Edmilson Pereira JR (SantzzDev) com Node.js, SQLite e JavaScript puro.
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
